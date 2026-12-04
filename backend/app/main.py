@@ -58,5 +58,26 @@ def criar_app() -> FastAPI:
     return app
 
 
+def criar_usuarias_iniciais() -> None:
+    """Na primeira publicação, cria as contas iniciais se SENHA_INICIAL estiver definida e o banco estiver vazio."""
+    import os
+
+    from app.database import SessionLocal
+    from app.models import Usuario
+    from app.security import gerar_hash_senha
+
+    senha = os.environ.get("SENHA_INICIAL")
+    if not senha or len(senha) < 8:
+        return
+    with SessionLocal() as db:
+        if db.query(Usuario).first() is not None:
+            return
+        for nome, login, perfil in [("Proprietária", "proprietaria", "proprietaria"), ("Carla", "carla", "caixa"), ("Bia", "bia", "vendedora")]:
+            db.add(Usuario(nome=nome, login=login, perfil=perfil, senha_hash=gerar_hash_senha(senha)))
+        db.commit()
+        logger.info("Usuárias iniciais criadas.")
+
+
 Base.metadata.create_all(bind=engine)
+criar_usuarias_iniciais()
 app = criar_app()
