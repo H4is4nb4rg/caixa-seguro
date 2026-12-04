@@ -84,3 +84,13 @@ pytest --cov=app --cov-report=term-missing
 ## Dados
 
 Todos os nomes e valores usados em testes e demonstrações são **fictícios**. O sistema não coleta dados de clientes.
+
+## Publicação (produção)
+
+| Componente | Serviço | Endereço |
+|---|---|---|
+| Front-end (Angular) | Railway — serviço `web` | https://web-production-34f730d7.up.railway.app |
+| API (FastAPI) | Railway — serviço `api` | https://api-production-4040764e.up.railway.app |
+| Banco de dados | Railway — PostgreSQL gerenciado | rede privada do projeto |
+
+A cada push na `main`, o Railway reconstrói e publica os serviços automaticamente. A API expõe `GET /saude`, usado como healthcheck pelo Railway e pelo monitoramento externo de disponibilidade.
